@@ -201,14 +201,16 @@
                      ))
                  GROUP BY
                      t_member_each_stage.stage_id,
-                     t_member.path_id
+                     t_member.path_id,
+                     t_member.path
                  ORDER BY
                      t_member_each_stage.stage_id DESC,
                      t_member.path_id ASC
              ) as countTable
 
         GROUP BY
-            path_id
+            path_id,
+            path
         ORDER BY
             path_id
     </select>

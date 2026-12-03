@@ -58,4 +58,10 @@ public class MainController {
     public String orgRankingRange() {
         return "org-ranking-range-list";
     }
+
+    /** 个人资料页（模板已存在，原项目未提供映射） */
+    @RequestMapping("/profile")
+    public String profile() {
+        return "profile";
+    }
 }

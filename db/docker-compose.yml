@@ -1,0 +1,21 @@
+# 本地开发用：只起一个 MySQL（宿主机 13307），并自动建表灌演示数据
+#   cd db && docker compose up -d
+#   mysql -h127.0.0.1 -P13307 -uroot -pyouthlearn youth_learn
+services:
+  mysql:
+    image: mysql:5.7
+    container_name: youthlearn-mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: youthlearn
+      MYSQL_DATABASE: youth_learn
+      TZ: Asia/Shanghai
+    ports:
+      - "13307:3306"
+    volumes:
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - youthlearn-data:/var/lib/mysql
+
+volumes:
+  youthlearn-data:

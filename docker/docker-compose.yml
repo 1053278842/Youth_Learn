@@ -1,0 +1,49 @@
+# 用阿里云 ACR 里的镜像一键启动
+#
+#   docker compose -f docker/docker-compose.yml up -d
+#   docker compose -f docker/docker-compose.yml down      # 停止，保留数据
+#   docker compose -f docker/docker-compose.yml down -v   # 连数据一起删（下次重新灌演示数据）
+services:
+  mysql:
+    image: crpi-jjrtzj5uuz1ioat1.cn-shanghai.personal.cr.aliyuncs.com/liunidie/youth-learn-mysql:1.0.0
+    container_name: youthlearn-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: youthlearn
+      MYSQL_DATABASE: youth_learn
+      TZ: Asia/Shanghai
+    volumes:
+      - youthlearn-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pyouthlearn"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - youthlearn
+
+  web:
+    image: crpi-jjrtzj5uuz1ioat1.cn-shanghai.personal.cr.aliyuncs.com/liunidie/youth-learn-web:1.0.0
+    container_name: youthlearn-web
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/youth_learn?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: youthlearn
+      # 爬虫保持关闭：原项目抓的官网已下线
+      YOUTH_SPIDER_ENABLED: "false"
+      TZ: Asia/Shanghai
+    ports:
+      - "8082:8082"
+    networks:
+      - youthlearn
+
+volumes:
+  youthlearn-mysql-data:
+
+networks:
+  youthlearn:
+    driver: bridge

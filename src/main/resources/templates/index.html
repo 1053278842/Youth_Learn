@@ -122,7 +122,7 @@
                                             <th scope="col">操作</th>
                                         </tr>
                                         </thead>
-                                        <tbody th:each="path:${session.USER_INFO.paths}">
+                                        <tbody th:each="path,pathStat:${session.USER_INFO.paths}">
                                         <tr>
                                             <th scope="row" th:text="${pathStat.count}">1</th>
                                             <td th:text="${path.orgPath}">Mark</td>

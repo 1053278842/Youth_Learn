@@ -1,0 +1,10 @@
+# 构建上下文瘦身（注意：db/ 不能排除，Dockerfile.mysql 要 COPY 里面的 sql）
+.git
+.idea
+docs
+target/classes
+target/generated-sources
+target/maven-*
+target/test-classes
+out
+*.iml

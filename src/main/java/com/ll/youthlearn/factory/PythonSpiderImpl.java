@@ -3,6 +3,7 @@ package com.ll.youthlearn.factory;
 import com.ll.youthlearn.entity.Org;
 import com.ll.youthlearn.utils.PythonUtils;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import java.io.BufferedReader;
@@ -23,6 +24,7 @@ import java.util.List;
  */
 @Slf4j
 @Component(value = "pythonSpider")
+@ConditionalOnProperty(prefix = "youth.spider", name = "enabled", havingValue = "true", matchIfMissing = true)
 public class PythonSpiderImpl implements IPythonSpider {
 
 

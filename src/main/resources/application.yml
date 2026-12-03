@@ -1,9 +1,10 @@
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://110.42.155.172:3306/youth_learn
+    # 本地复现：db/docker-compose.yml 起在 13307 端口；换成自己的库只改这三行
+    url: jdbc:mysql://127.0.0.1:13307/youth_learn?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
     username: root
-    password: xxx
+    password: youthlearn
     hikari:
       max-lifetime: 180000
       minimum-idle: 3
@@ -13,28 +14,18 @@ spring:
     static-path-pattern: /static/**
 #    favicon:
 #      enabled: false
-  # Mail配置
+  # Mail配置（演示环境不发送邮件；真实发信需换成自己的 SMTP 授权码）
   mail:
-    # 配置 SMTP 服务器地址
     host: smtp.qq.com
-    # 发送者邮箱
     username: 1053278842@qq.com
-    # 配置密码，注意不是真正的密码，而是刚刚申请到的授权码
     password: xxx
-    # 端口号465或587
     port: 587
-    # 默认的邮件编码为UTF-8
     default-encoding: UTF-8
-    # 配置SSL 加密工厂
     properties:
       mail:
         smtp:
           socketFactoryClass: javax.net.ssl.SSLSocketFactory
-          # 设置开启ssl
-#          ssl:
-#            enable: true
-        #表示开启 DEBUG 模式，这样，邮件发送过程的日志会在控制台打印出来，方便排查错误
-        debug: true
+        debug: false
 
 mybatis-plus:
   # 开启sql打印
@@ -44,6 +35,11 @@ mybatis-plus:
   type-aliases-package: com.ll.youthlearn.entity
 server:
   port: 8082
+
+# 演示开关：关闭后不再调用 Python 爬虫（原项目靠爬虫抓「青年大学习」官网数据，离线环境跑不了）
+youth:
+  spider:
+    enabled: false
 
 custom-chart:
   user-email:

@@ -42,7 +42,10 @@
             ))
         GROUP BY
             t_stage.stage_date,
-            t_member.path_id
+            t_member.path_id,
+            t_member.path,
+            t_stage.name,
+            t_stage.id
         ORDER BY
             t_stage.stage_date ASC,
             t_member.path_id ASC
